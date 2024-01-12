@@ -4,27 +4,11 @@
     body {
         background: #71797E;
     }
-    .sun, .cloud, .storm, .poo {
-        color: #7b8185;
+    .hidden {
+        display: none;
     }
 
-    .sun.active {
-        color: #fdca44;
-    }
-
-    .cloud.active {
-        color: #eaeaea;
-    }
-
-    .storm.active {
-        color: #ff3e3e;
-    }
-
-    .poo.active {
-        color: #885742;
-    }
-
-    .item svg, .item.name img  {
+    .item svg, .item img  {
         width: 300px;
         height: 300px;
     }
@@ -91,75 +75,105 @@
     <div class="item name">
         <img src="img/anton_.jpg">
     </div>
-    <div class="item sun">
-        <svg>
-            <use href="#sun"/>
-        </svg>
+    <div class="item state">
+        <img src="img/star2_greyscale.svg" alt="svg" />
     </div>
-    <div class="item cloud">
-        <svg>
-            <use href="#cloud"/>
-        </svg>
+    <div class="item state">
+        <img src="img/rainbow_greyscale.svg" alt="svg" />
     </div>
-    <div class="item storm">
-        <svg>
-            <use href="#storm"/>
-        </svg>
+    <div class="item state">
+        <img src="img/sun_color.svg" alt="svg" />
     </div>
-    <div class="item poo">
-        <svg>
-            <use href="#poo"/>
-        </svg>
+    <div class="item state">
+        <img src="img/cloud-sun_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item state">
+        <img src="img/cloud-storm_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
     </div>
 </div>
 <div class="container">
     <div class="item name">
         <img src="img/amelie_.jpg">
     </div>
-    <div class="item sun">
-        <svg>
-            <use href="#sun"/>
-        </svg>
+    <div class="item state">
+        <img src="img/star2_greyscale.svg" alt="svg" />
     </div>
-    <div class="item cloud">
-        <svg>
-            <use href="#cloud"/>
-        </svg>
+    <div class="item state">
+        <img src="img/rainbow_greyscale.svg" alt="svg" />
     </div>
-    <div class="item storm">
-        <svg>
-            <use href="#storm"/>
-        </svg>
+    <div class="item state">
+        <img src="img/sun_color.svg" alt="svg" />
     </div>
-    <div class="item poo">
-        <svg>
-            <use href="#poo"/>
-        </svg>
+    <div class="item state">
+        <img src="img/cloud-sun_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item state">
+        <img src="img/cloud-storm_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
     </div>
 </div>
 <div class="container">
     <div class="item name">
         <img src="img/aaron_.jpg">
     </div>
-    <div class="item sun">
-        <svg>
-            <use href="#sun"/>
-        </svg>
+    <div class="item state">
+        <img src="img/star2_greyscale.svg" alt="svg" />
     </div>
-    <div class="item cloud">
-        <svg>
-            <use href="#cloud"/>
-        </svg>
+    <div class="item state">
+        <img src="img/rainbow_greyscale.svg" alt="svg" />
     </div>
-    <div class="item storm">
-        <svg>
-            <use href="#storm"/>
-        </svg>
+    <div class="item state">
+        <img src="img/sun_color.svg" alt="svg" />
     </div>
-    <div class="item poo">
-        <svg>
-            <use href="#poo"/>
-        </svg>
+    <div class="item state">
+        <img src="img/cloud-sun_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item state">
+        <img src="img/cloud-storm_greyscale.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
+    </div>
+    <div class="item poo hidden">
+        <img src="img/poo.svg" alt="svg" />
     </div>
 </div>
 
@@ -167,9 +181,27 @@
 
 </body>
 <script>
-    document.querySelectorAll('.item').forEach($elem => {
+    document.querySelectorAll('.item.state').forEach($elem => {
       $elem.addEventListener('click', () => {
-        $elem.classList.contains('active') ? $elem.classList.remove('active') : $elem.classList.add('active');
+        const img = $elem.firstElementChild;
+        let currentAttribute = img.getAttribute('src');
+        const current = currentAttribute.split('_')[1].split('.')[0];
+        const next = current === 'color' ? 'greyscale' : 'color';
+        img.setAttribute('src', currentAttribute.replaceAll(current, next));
+      });
+    })
+
+    document.querySelectorAll('.item.name').forEach($elem => {
+      $elem.addEventListener('click', (e) => {
+        if (e.detail === 3) {
+          $elem.parentElement.querySelectorAll('.state').forEach($state => {
+            $state.classList.toggle('hidden');
+          });
+          $elem.parentElement.querySelectorAll('.poo').forEach($state => {
+            $state.classList.toggle('hidden');
+          });
+        }
+        console.log('e.detail', e.detail);
       });
     })
 </script>
